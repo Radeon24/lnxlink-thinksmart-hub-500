@@ -7,6 +7,10 @@
 # USB card / LED controller -- usbfs node access (no interface detach)
 SUBSYSTEM=="usb", ATTR{idVendor}=="17ef", ATTR{idProduct}=="a017", MODE="0660", GROUP="plugdev", TAG+="uaccess"
 
+# LED controller -- HID priming (Feature Report) goes through the hidraw node of
+# interface 5; without access the controller silently ignores the register writes.
+KERNEL=="hidraw*", SUBSYSTEMS=="usb", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="a017", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
 # PIR sensor exposed via IIO (hid-sensor-prox) -- make sampling_frequency/raw
 # group-writable (its name is "prox").
 SUBSYSTEM=="iio", KERNEL=="iio:device*", ATTR{name}=="prox", MODE="0664", GROUP="plugdev", TAG+="uaccess", \

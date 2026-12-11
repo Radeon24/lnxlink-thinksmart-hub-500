@@ -170,4 +170,4 @@ class Addon:
             finally:
                 os.close(fd)
         except OSError as err:
-            logger.debug("LED: HID priming skipped (%s)", err)
+            logger.warning("LED: HID priming failed, LED commands will be ignored (%s); check access to %s", err, path)
